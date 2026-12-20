@@ -1,11 +1,11 @@
-# Étape 1 : Build de l'application avec Maven et Java 21
-FROM maven:3.9-eclipse-temurin-21 AS build
+﻿# Étape 1 : Build (Compilation Maven)
+FROM eclipse-temurin:21-jdk-alpine AS build
 WORKDIR /app
 COPY pom.xml .
 COPY src ./src
-RUN mvn clean package -DskipTests
+RUN apk add --no-cache maven && mvn clean package -DskipTests
 
-# Étape 2 : Image légère d'exécution
+# Étape 2 : Runtime (Exécution légère)
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 COPY --from=build /app/target/*.jar app.jar

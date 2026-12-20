@@ -1,0 +1,10 @@
+﻿target/
+.git/
+.gitignore
+.github/
+.idea/
+.vscode/
+*.md
+compose.yaml
+kubernetes/
+.env
